@@ -357,6 +357,31 @@ scan: func [
 	apply 'transcode/:next/:scan/:prescan [buffer  :next  not fast  fast]
 ]
 
+;?? Should encode/decode live in the new %codecs.red file?
+encode: function [
+	"Encodes Red data into a datatype or series of bytes."
+	data [image! binary! string!] "The data to encode."
+	type [word!] "Data/Media type (json, redbin, jpeg, png, etc.); maps to codec name."
+	/options opts [block!] "Encoding options."
+][
+	unless codec: system/codecs/:type [
+		 cause-error 'access 'no-codec type
+	]
+	codec/encode data make codec/:options opts
+]
+
+decode: function [
+	"Decodes a series of bytes into the related datatype or values."
+	data [image! binary! string!] "The data to decode."
+	type [word!] "Data/Media type (json, redbin, jpeg, png, etc.); maps to codec name."
+	/options opts [block!] "Decoding options."
+][
+	unless codec: system/codecs/:type [
+		 cause-error 'access 'no-codec type
+	]
+	codec/decode data make codec/:options opts
+]
+
 load: function [
 	"Returns a value or block of values by reading and evaluating a source"
 	source [file! url! string! binary!]
@@ -369,11 +394,14 @@ load: function [
 		length [integer! string!]
 	/into "Put results in out block, instead of creating a new block"
 		out [block!] "Target block for results"
-	/as   "Specify the type of data; use NONE to load as code"
-		type [word! none!] "E.g. bmp, gif, jpeg, png, redbin, json, csv"
+	/as   "Specify the type of data; use 'red to load as code"
+		type [word!] "E.g. red, bmp, gif, jpeg, png, redbin, json, csv; maps to codec name"
 ][
 	if as [
-		if word? type [
+		;if word? type [
+		; If a codec is found, this will return early; otherwise it will
+		; fall through to transcoding based on other refinements.
+		if type <> 'red [
 			either codec: select system/codecs type [
 				if url? source [source: read/binary source]
 				return do [codec/decode source]
@@ -449,16 +477,17 @@ save: function [
 		header-data [block! object!]
 	/all    "TBD: Save in serialized format"
 	/length "Save the length of the script content in the header"
-	/as     "Specify the format of data; use NONE to save as plain text"
-		format [word! none!] "E.g. bmp, gif, jpeg, png, redbin, json, csv"
+	/as     "Specify the type of data; use 'red to save as plain text"
+		type [word!] "E.g. red, bmp, gif, jpeg, png, redbin, json, csv; maps to codec name"
 ][
 	dst: either any [file? where url? where][where][none]
 	
-	either system/words/all [as word? format] [			;-- Be aware of [all as] word shadowing
-		either codec: select system/codecs format [
+	;either system/words/all [as word? type] [			;-- Be aware of [all as] word shadowing
+	either system/words/all [as  type <> 'red] [		;-- Be aware of [all as] word shadowing
+		either codec: select system/codecs type [
 			data: do [codec/encode :value dst]
 			if same? data dst [exit]					;-- if encode returns dst back, means it already save :value to dst
-		][cause-error 'script 'invalid-refine-arg [/as format]] ;-- throw error if format is not supported
+		][cause-error 'script 'invalid-refine-arg [/as type]] ;-- throw error if type is not supported
 	][
 		if length [header: true header-data: any [header-data copy []]]
 		if header [

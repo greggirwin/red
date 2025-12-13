@@ -10,13 +10,15 @@ Red [
 	}
 ]
 
-put system/codecs 'gif context [
-	title: ""
+register-codec context [
+	title: "GIF format image codec"
 	name: 'GIF
 	mime-type: [image/gif]
 	suffixes: [%.gif]
 	
-	encode: routine [img [image!] where [any-type!]][
+	;encode: routine [img [image!] where [any-type!]][
+	encode: routine [img [image!] /local where [red-value!]][
+		where: none-value
 		#if not find [Android Linux FreeBSD NetBSD Syllabe] OS [
 			stack/set-last as cell! image/encode img where IMAGE_GIF
 		]

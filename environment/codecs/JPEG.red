@@ -10,13 +10,14 @@ Red [
 	}
 ]
 
-put system/codecs 'jpeg context [
-	title: ""
+register-codec context [
+	title: "JPEG format image codec"
 	name: 'JPEG
 	mime-type: [image/jpeg]
 	suffixes: [%.jpg %.jpeg %.jpe %.jfif]	
 	
-	encode: routine [img [image!] where [any-type!]][
+	encode: routine [img [image!] /local where [red-value!]][
+		where: none-value
 		#if not find [Android FreeBSD NetBSD Syllabe] OS [
 			stack/set-last as cell! image/encode img where IMAGE_JPEG
 		]

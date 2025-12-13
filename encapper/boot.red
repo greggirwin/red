@@ -24,6 +24,7 @@ Red [
 	#include %environment/system.red
 	#include %environment/operators.red
 
+	#include %environment/codecs.red
 	#include %environment/codecs/PNG.red
 	#include %environment/codecs/JPEG.red
 	#include %environment/codecs/BMP.red

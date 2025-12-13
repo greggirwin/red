@@ -10,13 +10,14 @@ Red [
 	}
 ]
 
-put system/codecs 'png context [
-	title: ""
+register-codec context [
+	title: "PNG format image codec"
 	name: 'PNG
 	mime-type: [image/png]
 	suffixes: [%.png]
 	
-	encode: routine [img [image!] where [any-type!]][
+	encode: routine [img [image!] /local where [red-value!]][
+		where: none-value
 		#if not find [Android FreeBSD NetBSD Syllabe] OS [
 			stack/set-last as cell! image/encode img where IMAGE_PNG
 		]

@@ -10,13 +10,16 @@ Red [
 	}
 ]
 
-put system/codecs 'redbin context [
+register-codec context [
 	title: "Redbin codec"
 	name:  'Redbin
 	mime-type: []
 	suffixes:  [%.redbin]
 	
-	encode: routine [data [any-type!] where [any-type!]][
+	; `where` isn't used at all here, but was in the spec for `save` to use.
+	;encode: routine [data [any-type!] where [any-type!]][
+	encode: routine [data [any-type!] /local where [red-value!]][
+		where: none-value
 		stack/set-last as red-value! redbin/encode data
 	]
 	

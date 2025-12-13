@@ -240,6 +240,7 @@ system: context [
 				;security-level:	["attempt to lower security to" :arg1]
 				;security-error:	["invalid" :arg1 "security policy:" :arg2]
 				no-codec:			["cannot decode or encode (no codec):" :arg1]
+				dup-codec:			["duplicate codec specified:" :arg1]
 				bad-media:			["bad media data (corrupt image, sound, video)"]
 				;no-extension:		["cannot open extension:" :arg1]
 				;bad-extension:		["invalid extension format:" :arg1]
@@ -446,6 +447,18 @@ system: context [
 		]
 		scheme: object [
 			name: title: info: actor: awake: none
+		]
+		codec: object [
+			title:			; [string!]			Codec's short description (80 chars max)
+			name:			; [word!]			Codec's name, used as a lookup key to match codecs
+			mime-type:		; [path! block!]	Associated MIME type or list of types
+			suffixes:		; [file! block!]	Associated file extension(s)
+			options:		; [object!]			Default options
+		;??	session:		; [object!]			Session values
+			help:			; [block!]
+			encode:			; [function! routine!]	Encoder function
+			decode:			; [function! routine!]	Decoder function
+				none
 		]
 	]
 	
