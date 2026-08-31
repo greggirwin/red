@@ -2328,13 +2328,23 @@ lexer: context [
 		lex/in-pos: e 									;-- reset the input position to delimiter byte
 	]
 	
-	load-ref: func [lex [state!] s e [byte-ptr!] flags [integer!] load? [logic!]][
-		if load? [
+	load-ref: func [lex [state!] s e [byte-ptr!] flags [integer!] load? [logic!]
+		/local
+			quoted? [logic!]
+	][
+		quoted?: s/2 = #"^""							;-- @"..." form, s/1 is the @ sigil
+		either quoted? [
+			s: s + 1									;-- point at the opening double quote
+			if e/1 <> #"^"" [throw-error lex s e TYPE_REF]
+		][
 			flags: flags and not C_FLAG_CARET			;-- clears caret flag
-			lex/type: TYPE_REF		
-			load-string lex s e flags load?
 		]
-		lex/in-pos: e 									;-- reset the input position to delimiter byte		
+		if load? [
+			lex/type: TYPE_REF
+			load-string lex s e flags yes
+		]
+		if quoted? [e: e + 1]							;-- skip the closing double quote
+		lex/in-pos: e 									;-- reset the input position to delimiter byte
 	]
 	
 	load-hex: func [lex [state!] s e [byte-ptr!] flags [integer!] load? [logic!]

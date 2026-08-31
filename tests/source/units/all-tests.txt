@@ -6,6 +6,7 @@ path-test.red
 serialization-test.red
 url-test.red
 file-test.red
+ref-test.red
 function-test.red
 loop-test.red
 type-test.red

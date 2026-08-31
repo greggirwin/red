@@ -22,10 +22,10 @@ context [
 		S_FILE_1ST			TYPE_FILE			;-- 6
 		S_FILE				TYPE_FILE			;-- 7
 		S_FILE_STR			TYPE_FILE			;-- 8
-		S_HDPER_ST			TYPE_FILE			;--	9
-		S_HERDOC_ST			TYPE_STRING			;--	10
-		S_HDPER_C0			TYPE_STRING			;--	11
-		S_HDPER_CL			TYPE_STRING			;--	12
+		S_HDPER_ST			TYPE_FILE			;-- 9
+		S_HERDOC_ST			TYPE_STRING			;-- 10
+		S_HDPER_C0			TYPE_STRING			;-- 11
+		S_HDPER_CL			TYPE_STRING			;-- 12
 		S_SLASH_1ST			TYPE_WORD			;-- 13
 		S_SLASH				TYPE_REFINEMENT		;-- 14
 		S_SLASH_N			TYPE_WORD			;-- 15
@@ -39,7 +39,7 @@ context [
 		S_NUMBER			TYPE_INTEGER		;-- 23
 		S_DOTNUM			TYPE_FLOAT			;-- 24
 		S_DECIMAL			TYPE_FLOAT			;-- 25
-		S_DECEXP			TYPE_FLOAT			;--	26
+		S_DECEXP			TYPE_FLOAT			;-- 26
 		S_DECX				TYPE_FLOAT			;-- 27
 		S_DEC_SPECIAL		TYPE_FLOAT			;-- 28
 		S_TUPLE				TYPE_TUPLE			;-- 29
@@ -54,8 +54,8 @@ context [
 		S_MONEY_DEC			TYPE_MONEY			;-- 38
 		S_INT_HEX			-					;-- 39
 		S_HEX				TYPE_INTEGER		;-- 40
-		S_HEX_END			TYPE_WORD			;--	41
-		S_HEX_END2			TYPE_INTEGER		;--	42
+		S_HEX_END			TYPE_WORD			;-- 41
+		S_HEX_END2			TYPE_INTEGER		;-- 42
 		S_LESSER			TYPE_TAG			;-- 43
 		S_TAG				TYPE_TAG			;-- 44
 		S_TAG_STR			TYPE_TAG			;-- 45
@@ -64,57 +64,60 @@ context [
 		S_SIGN_W			TYPE_WORD			;-- 48
 		S_DOTWORD			TYPE_WORD			;-- 49
 		S_DOTDEC			TYPE_FLOAT			;-- 50
-		S_WORD_1ST			TYPE_WORD			;--	51
+		S_WORD_1ST			TYPE_WORD			;-- 51
 		S_WORD				TYPE_WORD			;-- 52
 		S_WORDSET			TYPE_SET_WORD		;-- 53
-		S_PERCENT			TYPE_WORD			;--	54
+		S_PERCENT			TYPE_WORD			;-- 54
 		S_URL				TYPE_URL			;-- 55
 		S_EMAIL				TYPE_EMAIL			;-- 56
 		S_REF				TYPE_REF			;-- 57
-		S_EQUAL				TYPE_WORD			;-- 58
-		S_PATH				TYPE_PATH			;-- 59
-		S_PATH_NUM			TYPE_INTEGER		;--	60
-		S_PATH_W1ST			TYPE_WORD			;-- 61
-		S_PATH_WORD			TYPE_WORD			;-- 62
-		S_PATH_SHARP		TYPE_ISSUE			;--	63
-		S_PATH_SIGN			TYPE_WORD			;--	64
-		--EXIT_STATES--		-					;-- 65
-		T_EOF				-					;-- 66
-		T_ERROR				TYPE_ERROR			;-- 67
-		T_BLK_OP			-					;-- 68
-		T_BLK_CL			-					;-- 69
-		T_PAR_OP			-					;-- 70
-		T_PAR_CL			-					;-- 71
-		T_MSTR_OP			-					;-- 72
-		T_MSTR_CL			TYPE_STRING			;-- 73
-		T_MAP_OP			-					;-- 74
-		T_PATH				-					;-- 75
-		T_CONS_MK			-					;-- 76
-		T_CMT				-					;-- 77
-		T_COMMA				-					;-- 78
-		T_STRING			TYPE_STRING			;-- 79
-		T_WORD				TYPE_WORD			;-- 80
-		T_ISSUE				TYPE_ISSUE			;-- 81
-		T_INTEGER			TYPE_INTEGER		;-- 82
-		T_REFINE			TYPE_REFINEMENT		;-- 83
-		T_CHAR				TYPE_CHAR			;-- 84
-		T_FILE				TYPE_FILE			;-- 85
-		T_BINARY			TYPE_BINARY			;-- 86
-		T_PERCENT			TYPE_PERCENT		;-- 87
-		T_FLOAT				TYPE_FLOAT			;-- 88
-		T_FLOAT_SP			TYPE_FLOAT			;-- 89
-		T_TUPLE				TYPE_TUPLE			;-- 90
-		T_DATE				TYPE_DATE			;-- 91
-		T_PAIR				TYPE_PAIR			;-- 92
-		T_POINT				TYPE_POINT2D		;-- 93
-		T_TIME				TYPE_TIME			;-- 94
-		T_MONEY				TYPE_MONEY			;-- 95
-		T_TAG				TYPE_TAG			;-- 96
-		T_URL				TYPE_URL			;-- 97
-		T_EMAIL				TYPE_EMAIL			;-- 98
-		T_HEX				TYPE_INTEGER		;-- 99
-		T_RAWSTRING			TYPE_STRING			;-- 100
-		T_REF				TYPE_REF			;-- 101
+		S_REF_1ST			TYPE_REF			;-- 58
+		S_REF_STR			TYPE_REF			;-- 59
+		S_REF_SKIP			TYPE_REF			;-- 60
+		S_EQUAL				TYPE_WORD			;-- 61
+		S_PATH				TYPE_PATH			;-- 62
+		S_PATH_NUM			TYPE_INTEGER		;-- 63
+		S_PATH_W1ST			TYPE_WORD			;-- 64
+		S_PATH_WORD			TYPE_WORD			;-- 65
+		S_PATH_SHARP		TYPE_ISSUE			;-- 66
+		S_PATH_SIGN			TYPE_WORD			;-- 67
+		--EXIT_STATES--		-					;-- 68
+		T_EOF				-					;-- 69
+		T_ERROR				TYPE_ERROR			;-- 70
+		T_BLK_OP			-					;-- 71
+		T_BLK_CL			-					;-- 72
+		T_PAR_OP			-					;-- 73
+		T_PAR_CL			-					;-- 74
+		T_MSTR_OP			-					;-- 75
+		T_MSTR_CL			TYPE_STRING			;-- 76
+		T_MAP_OP			-					;-- 77
+		T_PATH				-					;-- 78
+		T_CONS_MK			-					;-- 79
+		T_CMT				-					;-- 80
+		T_COMMA				-					;-- 81
+		T_STRING			TYPE_STRING			;-- 82
+		T_WORD				TYPE_WORD			;-- 83
+		T_ISSUE				TYPE_ISSUE			;-- 84
+		T_INTEGER			TYPE_INTEGER		;-- 85
+		T_REFINE			TYPE_REFINEMENT		;-- 86
+		T_CHAR				TYPE_CHAR			;-- 87
+		T_FILE				TYPE_FILE			;-- 88
+		T_BINARY			TYPE_BINARY			;-- 89
+		T_PERCENT			TYPE_PERCENT		;-- 90
+		T_FLOAT				TYPE_FLOAT			;-- 91
+		T_FLOAT_SP			TYPE_FLOAT			;-- 92
+		T_TUPLE				TYPE_TUPLE			;-- 93
+		T_DATE				TYPE_DATE			;-- 94
+		T_PAIR				TYPE_PAIR			;-- 95
+		T_POINT				TYPE_POINT2D		;-- 96
+		T_TIME				TYPE_TIME			;-- 97
+		T_MONEY				TYPE_MONEY			;-- 98
+		T_TAG				TYPE_TAG			;-- 99
+		T_URL				TYPE_URL			;-- 100
+		T_EMAIL				TYPE_EMAIL			;-- 101
+		T_HEX				TYPE_INTEGER		;-- 102
+		T_RAWSTRING			TYPE_STRING			;-- 103
+		T_REF				TYPE_REF			;-- 104
 	]
 
 	CSV-table: %../docs/lexer/lexer-FSM.csv

@@ -279,7 +279,12 @@ lexer: context [
 	
 	issue-rule: [#"#" (type: issue!) s: any [symbol-rule | #"#" | #":"] e:]
 	
-	ref-rule: [(stop: [not-ref-char]) #"@" s: any UTF8-filtered-char e:]
+	ref-rule: [
+		(stop: [not-ref-char]) #"@" [
+			line-string e: (value: load-ref load-string s e)
+			| s: any UTF8-filtered-char e: (value: load-ref copy/part s e)
+		]
+	]
 	
 	refinement-rule: [slash (type: refinement!) s: some [symbol-rule | #":"] e:]
 	
@@ -674,7 +679,7 @@ lexer: context [
 			| string-rule	  (stack/push load-string s e)
 			| map-rule		  (stack/push value)
 			| issue-rule	  (stack/push to issue!		 copy/part s e)
-			| ref-rule		  (stack/push load-ref		 copy/part s e)
+			| ref-rule		  (stack/push value)
 		]
 	]
 	

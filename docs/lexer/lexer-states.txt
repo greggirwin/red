@@ -60,6 +60,9 @@ S_PERCENT
 S_URL
 S_EMAIL
 S_REF
+S_REF_1ST
+S_REF_STR
+S_REF_SKIP
 S_EQUAL
 S_PATH
 S_PATH_NUM
@@ -417,9 +420,22 @@ S_START->s-word->S_WORD->delimit16->T_WORD
                               \->","|"%"->T_ERROR
                                \->else->S_WORD
 
-S_START->"@"->S_REF->delimit8->T_REF
-               \->"#"|"'"|"\"|">"|"="|","|"@"|"$"|"^"->T_ERROR
-                \->else->S_REF
+S_START->"@"->S_REF_1ST->delimit8 less dbl-quote->T_REF
+                \->"#"|"'"|"\"|">"|"="|","|"@"|"$"|"^"->T_ERROR
+                 \->else->S_REF->delimit8->T_REF
+                  \              \->"#"|"'"|"\"|">"|"="|","|"@"|"$"|"^"->T_ERROR
+                   \              \->else->S_REF
+                    \
+                     \->dbl-quote->S_REF_STR->not("^"|dbl-quote|lf|EOF)->S_REF_STR
+                                    \->"^"->S_REF_SKIP->not(lf|EOF)->S_REF_STR
+                                     \       \->lf|EOF->T_ERROR
+                                      \->dbl-quote->T_REF
+                                       \->lf|EOF->T_ERROR
+
+;-- S_REF_STR mirrors S_LINE_STR: a quoted ref! literal is a double-quoted string
+;-- that cannot span lines. There is deliberately no {}-delimited form. Unlike
+;-- S_SKIP_STR, S_REF_SKIP rejects a caret-escaped literal line break too, so a
+;-- ref! literal is always contained on one line.
 
 
 S_PATH->delimit19->T_ERROR
@@ -450,7 +466,7 @@ S_PATH->"+"|"-"->S_PATH_SIGN->digit->S_PATH_NUM
                       \->else->S_WORD
                         
 S_PATH->"$"->S_MONEY_1ST
-S_PATH->"@"->S_REF
+S_PATH->"@"->S_REF_1ST
 
 S_PATH->"'"|":"->S_PATH_W1ST->word1st->S_PATH_WORD
                   \->else->T_ERROR
